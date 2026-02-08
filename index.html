@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+
+body{
+margin:0;
+height:100vh;
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(135deg,#fff,#ffe6f0,#fff);
+background-size:400% 400%;
+animation:marble 10s ease infinite;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+@keyframes marble{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.panda{
+font-size:120px;
+cursor:pointer;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+.text{
+font-size:50px;
+font-weight:900;
+opacity:0;
+transition:1.5s;
+}
+
+.buttons{
+margin-top:20px;
+display:flex;
+gap:80px;
+opacity:0;
+transition:1s;
+}
+
+.choice{
+font-size:50px;
+font-weight:900;
+cursor:pointer;
+}
+
+.yes{color:green;}
+.no{color:red;position:relative;}
+
+.expand{
+animation:expandFade 2s forwards;
+}
+
+@keyframes expandFade{
+0%{transform:scale(1);opacity:1;}
+70%{transform:scale(3);opacity:.6;}
+100%{transform:scale(5);opacity:0;}
+}
+
+.hearts span{
+position:absolute;
+top:-50px;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="panda" id="panda">🐼</div>
+
+<div class="text" id="dear">DEAR POOJUU</div>
+<div class="text" id="question">WILL YOU BE MY VALENTINE THIS 15TH?<br>👉👈</div>
+
+<div class="buttons" id="buttons">
+<span class="choice yes" id="yes">YES</span>
+<span class="choice no" id="no">NO</span>
+</div>
+
+<div class="text" id="final">THAT'S A DATE!<br>I LOVEE YOUUUU AMMUSSS</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const panda=document.getElementById("panda");
+const dear=document.getElementById("dear");
+const question=document.getElementById("question");
+const buttons=document.getElementById("buttons");
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const finalText=document.getElementById("final");
+const hearts=document.getElementById("hearts");
+
+panda.onclick=()=>{
+panda.style.display="none";
+dear.style.opacity=1;
+
+setTimeout(()=>{
+question.style.opacity=1;
+buttons.style.opacity=1;
+},800);
+};
+
+no.onmouseover=()=>{
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-100);
+no.style.transform=`translate(${x}px,${y}px)`;
+};
+
+yes.onclick=()=>{
+yes.classList.add("expand");
+dear.style.opacity=0;
+question.style.opacity=0;
+buttons.style.opacity=0;
+
+setTimeout(()=>{
+finalText.style.opacity=1;
+startHearts();
+},1800);
+};
+
+function startHearts(){
+setInterval(()=>{
+const heart=document.createElement("span");
+heart.innerHTML=Math.random()>.5?"❤️":"💜";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(2+Math.random()*3)+"s";
+hearts.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},180);
+}
+</script>
+
+</body>
+</html>
